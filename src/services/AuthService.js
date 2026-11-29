@@ -3,7 +3,7 @@ const bcrypt = require('bcryptjs');
 const crypto = require('crypto');
 const AppError = require('../utils/AppError');
 
-// Hash compared when the e-mail is unknown, so response time does not reveal whether an account exists.
+
 const DUMMY_HASH = '$2a$12$C6UzMDM.H6dfI/f/IKcEeO8H3mQh0HhP0sD9g0kq7KQjzG7q0Zr1y';
 
 class AuthService {
@@ -19,7 +19,7 @@ class AuthService {
       throw AppError.conflict('E-mail is already registered');
     }
     const passwordHash = await bcrypt.hash(data.password, this.config.bcryptRounds);
-    // The role is never taken from the request: self-registration always creates a Member.
+   
     const user = await this.users.create({
       name: data.name,
       email: data.email,
@@ -59,7 +59,7 @@ class AuthService {
     return jwt.sign(payload, this.config.jwtSecret, options);
   }
 
-  /** Verifies a bearer token and returns the current user (loaded fresh from the database). */
+ 
   async authenticate(token) {
     let payload;
     try {
