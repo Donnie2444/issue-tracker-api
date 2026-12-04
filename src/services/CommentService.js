@@ -9,7 +9,7 @@ class CommentService {
     this.projects = projectRepository;
   }
 
-
+  
   async _issueProject(user, issueId) {
     const issue = await this.issues.findByIdRaw(issueId);
     if (!issue) {

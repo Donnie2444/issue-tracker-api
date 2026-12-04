@@ -11,7 +11,7 @@ class ProjectRepository {
     ]);
     return { items, total };
   }
-  /** ids of every project the user may see (used to scope issue searches) */
+ 
   async idsVisibleTo(userId) {
     const rows = await Project.find({ $or: [{ owner: userId }, { members: userId }] }).select('_id');
     return rows.map((r) => r._id);

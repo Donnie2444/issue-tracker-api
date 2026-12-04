@@ -1,8 +1,7 @@
 const mongoose = require('mongoose');
 const { Schema } = mongoose;
 
-// Comments are REFERENCED (not embedded in Issue): an issue can collect an unbounded
-// number of comments, comments are edited/deleted independently and are paginated.
+
 const commentSchema = new Schema(
   {
     issue: { type: Schema.Types.ObjectId, ref: 'Issue', required: true, index: true },

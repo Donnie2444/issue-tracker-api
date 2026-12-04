@@ -2,7 +2,7 @@ const AppError = require('../utils/AppError');
 const policy = require('./accessPolicy');
 const { toSkipLimit, meta } = require('../utils/pagination');
 
-// Makes the search text "safe": special regex characters are treated as normal letters
+
 function escapeRegex(text) {
   return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
@@ -16,7 +16,6 @@ class ProjectService {
     this.labels = labelRepository;
   }
 
-  /** "As a member, I want to view the projects in which I participate." Admins see everything. */
   async list(user, query) {
     let filter;
     if (policy.isAdmin(user)) {
@@ -59,7 +58,7 @@ class ProjectService {
     return this.projects.updateById(id, data);
   }
 
-  /** Deleting a project cascades to its issues, their comments and its labels. */
+
   async remove(user, id) {
     const project = await this.get(user, id);
     policy.assertCanManage(project, user);

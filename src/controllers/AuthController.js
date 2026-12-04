@@ -10,7 +10,7 @@ class AuthController {
     this.me = this.me.bind(this);
   }
 
-  
+
   async register(req, res) {
     const { user, token } = await this.auth.register(req.body);
     res.status(201).json({ user, token });

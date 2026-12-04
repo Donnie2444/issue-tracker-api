@@ -59,7 +59,7 @@ class AuthService {
     return jwt.sign(payload, this.config.jwtSecret, options);
   }
 
- 
+  
   async authenticate(token) {
     let payload;
     try {
