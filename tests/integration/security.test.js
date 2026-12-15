@@ -21,7 +21,7 @@ describe('Security', function () {
   test('HTML in free text is stripped (stored XSS defence)', async function () {
     const s = await scenario();
     const res = await api().post(`/api/projects/${s.project._id}/issues`).set(s.member.auth)
-      .send({ title: 'XSS_TITLE', description: 'XSS_DESC' });
+      .send({ title: '<i>Login</i> bug', description: '<b>text</b>' });
     expect(res.status).toBe(201);
     expect(res.body.data.title).not.toMatch(/[<>]/);
     expect(res.body.data.description).toBe('text');
