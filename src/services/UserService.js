@@ -2,7 +2,6 @@ const AppError = require('../utils/AppError');
 const { ROLES } = require('../models/constants');
 const { toSkipLimit, meta } = require('../utils/pagination');
 
-// Makes the search text "safe": special regex characters like . * ? are treated as normal letters
 function escapeRegex(text) {
   return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }

@@ -4,7 +4,6 @@ beforeAll(setupDb);
 beforeEach(resetDb);
 afterAll(teardownDb);
 
-// Collects one field from every item, e.g. valuesOf(issues, 'title') -> ['Crash on login', ...]
 function valuesOf(items, field) {
   const values = [];
   for (const item of items) {
@@ -13,7 +12,6 @@ function valuesOf(items, field) {
   return values;
 }
 
-// Creates an issue in the scenario's project as the given user
 function make(s, who, body) {
   return api().post(`/api/projects/${s.project._id}/issues`).set(who.auth).send(body);
 }
@@ -176,6 +174,6 @@ describe('Issues - filtering and search', function () {
     const { s } = await seedIssues();
     expect((await api().get('/api/issues?status=banana').set(s.member.auth)).status).toBe(400);
     expect((await api().get('/api/issues').set(s.outsider.auth)).body.data).toHaveLength(0);
-    expect((await api().get('/api/issues?q=.*').set(s.member.auth)).body.data).toHaveLength(0); // regex is escaped
+    expect((await api().get('/api/issues?q=.*').set(s.member.auth)).body.data).toHaveLength(0);
   });
 });

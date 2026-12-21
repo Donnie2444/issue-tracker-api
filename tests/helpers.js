@@ -8,15 +8,13 @@ const { User } = require('../src/models');
 const PASSWORD = 'Password123';
 let app;
 
-// Connect to the TEST database, wipe it, and build the app (once per test file)
 async function setupDb() {
   await connectDb();
-  await mongoose.connection.dropDatabase(); // the TEST database only (see config/env.js)
+  await mongoose.connection.dropDatabase();
   app = createApp();
   return app;
 }
 
-// Empty every collection, so each test starts from a clean database
 async function resetDb() {
   const collections = await mongoose.connection.db.collections();
   const deletions = [];
@@ -26,17 +24,14 @@ async function resetDb() {
   await Promise.all(deletions);
 }
 
-// Close the database connection at the end of a test file
 function teardownDb() {
   return disconnectDb();
 }
 
-// Start a fake HTTP request to our app (no real server, no port)
 function api() {
   return request(app);
 }
 
-/** Creates a user directly in the database with the given role and logs in through the API. */
 async function createUser(role = 'member', name = role, email = `${name.toLowerCase().replace(/\s+/g, '.')}@test.com`) {
   const passwordHash = await bcrypt.hash(PASSWORD, 4);
   const user = await User.create({ name, email, role, passwordHash });
@@ -44,7 +39,6 @@ async function createUser(role = 'member', name = role, email = `${name.toLowerC
   return { user, token: res.body.token, auth: { Authorization: `Bearer ${res.body.token}` } };
 }
 
-/** Standard scenario: admin, manager (owns the project), two members (one in the project, one outsider) */
 async function scenario() {
   const admin = await createUser('admin', 'Admin');
   const manager = await createUser('project_manager', 'Manager');
