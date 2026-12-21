@@ -4,7 +4,6 @@ beforeAll(setupDb);
 beforeEach(resetDb);
 afterAll(teardownDb);
 
-// Collects one field from every item, e.g. valuesOf(issues, 'title') -> ['Crash on login', ...]
 function valuesOf(items, field) {
   const values = [];
   for (const item of items) {
