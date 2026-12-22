@@ -10,7 +10,10 @@ let app;
 
 async function setupDb() {
   await connectDb();
+  const allModels = Object.values(mongoose.models);
+  await Promise.all(allModels.map((model) => model.init()));
   await mongoose.connection.dropDatabase();
+  await Promise.all(allModels.map((model) => model.createIndexes()));
   app = createApp();
   return app;
 }

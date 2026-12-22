@@ -9,11 +9,12 @@ const MANAGER_FIELDS = ['status', 'priority', 'assignee'];
 const MANAGER_DEFAULTS = { status: 'open', priority: 'medium', assignee: null };
 
 class IssueService {
-  constructor({ issueRepository, projectRepository, labelRepository, commentRepository }) {
+  constructor({ issueRepository, projectRepository, labelRepository, commentRepository, runInTransaction }) {
     this.issues = issueRepository;
     this.projects = projectRepository;
     this.labels = labelRepository;
     this.comments = commentRepository;
+    this.runInTransaction = runInTransaction;
   }
 
   async _project(projectId) {
@@ -175,8 +176,10 @@ class IssueService {
     if (!isReporter && !policy.canManageProject(project, user)) {
       throw AppError.forbidden('Only the reporter or the project manager can delete this issue');
     }
-    await this.comments.deleteByIssue(id);
-    await this.issues.deleteById(id);
+    await this.runInTransaction(async (session) => {
+      await this.comments.deleteByIssue(id, session);
+      await this.issues.deleteById(id, session);
+    });
   }
 
   async addAttachment(user, id, data) {
