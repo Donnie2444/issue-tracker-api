@@ -10,9 +10,9 @@ const projectSchema = new Schema(
       match: [/^[A-Z][A-Z0-9]{1,9}$/, 'Key must be 2-10 characters (A-Z, 0-9), starting with a letter'],
     },
     description: { type: String, trim: true, maxlength: 1000, default: '' },
-    
+
     owner: { type: Schema.Types.ObjectId, ref: 'User', required: true, index: true },
-    
+
     members: [{ type: Schema.Types.ObjectId, ref: 'User' }],
   },
   { timestamps: true }
