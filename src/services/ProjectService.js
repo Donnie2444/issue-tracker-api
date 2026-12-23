@@ -55,7 +55,6 @@ class ProjectService {
     return this.projects.updateById(id, data);
   }
 
-
   async remove(user, id) {
     const project = await this.get(user, id);
     policy.assertCanManage(project, user);

@@ -48,6 +48,7 @@ async function scenario() {
   const member = await createUser('member', 'Member');
   const member2 = await createUser('member', 'Member Two');
   const outsider = await createUser('member', 'Outsider');
+
   const projectRes = await api().post('/api/projects').set(manager.auth).send({ name: 'Customer Portal', key: 'PORTAL' });
   const project = projectRes.body.data;
   await api().post(`/api/projects/${project._id}/members`).set(manager.auth).send({ userId: String(member.user._id) });

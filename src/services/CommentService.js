@@ -9,7 +9,6 @@ class CommentService {
     this.projects = projectRepository;
   }
 
-  
   async _issueProject(user, issueId) {
     const issue = await this.issues.findByIdRaw(issueId);
     if (!issue) {
@@ -41,7 +40,6 @@ class CommentService {
     return this.comments.findById(comment._id);
   }
 
- 
   async update(user, id, data) {
     const { comment } = await this._loadComment(user, id);
     const isAuthor = policy.idOf(comment.author) === policy.idOf(user._id);
@@ -51,7 +49,6 @@ class CommentService {
     return this.comments.updateById(id, { body: data.body });
   }
 
- 
   async remove(user, id) {
     const { comment, project } = await this._loadComment(user, id);
     const isAuthor = policy.idOf(comment.author) === policy.idOf(user._id);

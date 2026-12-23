@@ -23,7 +23,7 @@ Teams create projects, report issues, assign them, discuss them in comments and 
 
 ## Contents
 
-[Architecture](#architecture) · [Data model](#data-model) · [Getting started](#getting-started) · [Tests](#tests) · [User roles](#user-roles) · [Example usage](#example-usage) · [API documentation](#api-documentation) · [API overview](#api-overview) · [Security](#security) · [Project structure](#project-structure) · [Git workflow](#git-workflow) · [Troubleshooting](#troubleshooting) · [Authors](#authors)
+[Architecture](#architecture) · [Data model](#data-model) · [Getting started](#getting-started) · [Tests](#tests) · [User roles](#user-roles) · [Example usage](#example-usage) · [API documentation](#api-documentation) · [API overview](#api-overview) · [Security](#security) · [Project structure](#project-structure) · [Git workflow](#git-workflow) · [Troubleshooting](#troubleshooting) · [Authors](#authors) · [License](#license)
 
 ## Architecture
 
@@ -159,7 +159,7 @@ npm test
 npm test -- tests/integration/issues.test.js
 ```
 
-The first command runs the whole suite and the second runs one file. MongoDB must be running.
+The first command runs the whole suite and the second runs one file. MongoDB must be running. `npm run lint` checks the code style with ESLint.
 
 | Folder | What it covers |
 |---|---|
@@ -330,3 +330,7 @@ tests/              unit and integration tests
 - **Nanbon Tadele Alemu**: [nanbont](https://github.com/nanbont)
 
 Created as the final project for the Web Programming course.
+
+## License
+
+Released under the [MIT License](LICENSE).

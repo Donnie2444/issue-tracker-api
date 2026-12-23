@@ -1,7 +1,6 @@
 const AppError = require('../utils/AppError');
 const { ROLES } = require('../models/constants');
 
-
 function idOf(value) {
   if (value && value._id) {
     return String(value._id);
@@ -29,7 +28,6 @@ function isMember(project, user) {
   return false;
 }
 
-
 function canManageProject(project, user) {
   if (isAdmin(user)) {
     return true;
@@ -42,7 +40,6 @@ function canViewProject(project, user) {
 }
 
 function assertCanView(project, user) {
- 
   if (!canViewProject(project, user)) {
     throw AppError.notFound('Project not found');
   }

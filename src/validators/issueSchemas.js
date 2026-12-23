@@ -5,7 +5,7 @@ const fullIssue = Joi.object({
   title: text().min(3).max(150).required(),
   description: text().max(5000).allow('').default(''),
   labels: Joi.array().items(objectId).max(20).unique().default([]),
-  
+
   priority: Joi.string().valid(...ISSUE_PRIORITIES),
   status: Joi.string().valid(...ISSUE_STATUSES),
   assignee: objectId.allow(null),
@@ -25,7 +25,6 @@ module.exports = {
   list: Joi.object({
     status: Joi.string().valid(...ISSUE_STATUSES),
     priority: Joi.string().valid(...ISSUE_PRIORITIES),
-    
     label: text().max(50),
     assignee: Joi.alternatives().try(objectId, Joi.string().valid('me', 'unassigned')),
     project: objectId,

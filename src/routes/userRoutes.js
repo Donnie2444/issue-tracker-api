@@ -10,9 +10,7 @@ function createUserRoutes(container) {
   const requireRole = container.authMiddleware.requireRole;
   const router = express.Router();
 
-
   router.use('/users', authenticate);
-
 
   router.get('/users', requireRole(ROLES.ADMIN, ROLES.PROJECT_MANAGER), validate(userSchemas.list, 'query'), controller.list);
   router.get('/users/:id', requireRole(ROLES.ADMIN, ROLES.PROJECT_MANAGER), validate(idParams('id'), 'params'), controller.get);
